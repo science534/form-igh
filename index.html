@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISA Black Hole Transition</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:black;
+color:white;
+}
+
+/* ================= INTRO ================= */
+
+.intro{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at center,#001122,#000);
+z-index:10;
+overflow:hidden;
+}
+
+/* Pulsar */
+.pulsar{
+position:absolute;
+width:120px;
+height:120px;
+border-radius:50%;
+background:radial-gradient(circle,#fff 10%,#8ee9ff 40%,#00bfff 80%);
+box-shadow:
+0 0 40px #00bfff,
+0 0 80px #00bfff,
+0 0 150px #00bfff;
+animation:pulse 1.5s infinite alternate ease-in-out,
+shake 0.1s infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:2;
+transition:all 3s ease-in-out;
+}
+
+.pulsar span{
+font-weight:bold;
+font-size:26px;
+letter-spacing:3px;
+color:white;
+text-shadow:0 0 10px #00e0ff;
+}
+
+/* Beam */
+.beam{
+position:absolute;
+width:400px;
+height:6px;
+background:linear-gradient(to right,transparent,#00e0ff,transparent);
+animation:rotate 2s linear infinite;
+z-index:1;
+}
+
+/* Black Hole */
+.blackhole{
+position:absolute;
+width:0px;
+height:0px;
+border-radius:50%;
+background:black;
+box-shadow:
+0 0 50px 20px rgba(0,0,0,0.9),
+0 0 150px 60px rgba(0,0,0,0.8);
+z-index:5;
+transition:all 4s ease-in-out;
+}
+
+/* Event Horizon Overlay */
+.horizon{
+position:absolute;
+width:0%;
+height:0%;
+background:black;
+border-radius:50%;
+z-index:9;
+transition:all 2.5s ease-in-out;
+}
+
+/* Animations */
+@keyframes pulse{
+0%{transform:scale(1);}
+100%{transform:scale(1.2);}
+}
+
+@keyframes shake{
+0%{transform:translate(0,0);}
+25%{transform:translate(2px,-2px);}
+50%{transform:translate(-2px,2px);}
+75%{transform:translate(1px,-1px);}
+100%{transform:translate(0,0);}
+}
+
+@keyframes rotate{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+/* ================= FORM ================= */
+
+.form-container{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at center,#001122,#000814 70%);
+opacity:0;
+transform:scale(0.9);
+transition:all 1.5s ease;
+}
+
+.form-box{
+width:350px;
+background:rgba(0,20,40,0.8);
+border:1px solid rgba(0,255,255,0.3);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 40px rgba(0,255,255,0.2);
+}
+
+.form-box h2{
+text-align:center;
+margin-bottom:20px;
+color:#8ee9ff;
+}
+
+.form-box input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,0.1);
+color:white;
+outline:none;
+}
+
+.form-box button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#00bfff,#00e0ff);
+color:black;
+font-weight:bold;
+cursor:pointer;
+}
+
+.form-box button:hover{
+opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro">
+<div class="beam"></div>
+<div class="pulsar"><span>ISA</span></div>
+<div class="blackhole"></div>
+<div class="horizon"></div>
+</div>
+
+<!-- FORM -->
+<div class="form-container" id="formSection">
+<div class="form-box">
+<h2>Pendaftaran ISA</h2>
+<input type="text" id="nama" placeholder="Nama Lengkap">
+<input type="text" id="status" placeholder="Status (Pelajar/Mahasiswa/dll)">
+<input type="text" id="alamat" placeholder="Alamat">
+<input type="text" id="nohp" placeholder="No HP">
+<button onclick="kirim()">Daftar Sekarang</button>
+</div>
+</div>
+
+<script>
+const pulsar = document.querySelector('.pulsar');
+const blackhole = document.querySelector('.blackhole');
+const horizon = document.querySelector('.horizon');
+const intro = document.querySelector('.intro');
+const form = document.getElementById('formSection');
+
+setTimeout(()=>{
+blackhole.style.width = "200px";
+blackhole.style.height = "200px";
+},3000);
+
+setTimeout(()=>{
+pulsar.style.transform = "scale(2) translateX(150px)";
+pulsar.style.opacity = "0";
+},6000);
+
+setTimeout(()=>{
+horizon.style.width="200%";
+horizon.style.height="200%";
+horizon.style.top="-50%";
+horizon.style.left="-50%";
+},9000);
+
+setTimeout(()=>{
+intro.style.display="none";
+form.style.opacity="1";
+form.style.transform="scale(1)";
+},11500);
+
+function kirim(){
+let nama = document.getElementById("nama").value;
+let status = document.getElementById("status").value;
+let alamat = document.getElementById("alamat").value;
+let nohp = document.getElementById("nohp").value;
+
+let pesan = `Pendaftaran ISA%0A%0A` +
+`Nama: ${nama}%0A` +
+`Status: ${status}%0A` +
+`Alamat: ${alamat}%0A` +
+`No HP: ${nohp}`;
+
+window.open(`https://wa.me/6289654672195?text=${pesan}`);
+}
+</script>
+
+</body>
+  </html>
